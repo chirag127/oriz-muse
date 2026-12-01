@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config'
 import react from '@astrojs/react'
 import sitemap from '@astrojs/sitemap'
 import tailwind from '@tailwindcss/vite'
-import AstroPWA from '@vite-pwa/astro'
+import { AstroPWAIntegration as AstroPWA } from '@vite-pwa/astro'
 
 export default defineConfig({
   site: 'https://muse.oriz.in',
@@ -14,7 +14,9 @@ export default defineConfig({
     AstroPWA({
       registerType: 'autoUpdate',
       injectRegister: 'auto',
-      includeAssets: ['favicon.svg', 'icons/*.png', 'icons/*.svg', '.well-known/assetlinks.json'],
+      includeAssets: ['.well-known/assetlinks.json'],
+      includeManifest: false,
+      includeManifestIcons: false,
       manifest: {
         name: 'oriz Muse',
         short_name: 'Muse',
@@ -42,7 +44,7 @@ export default defineConfig({
           { src: '/screenshots/mobile.png', sizes: '390x844', type: 'image/png', label: 'oriz Muse — mobile' },
         ],
       },
-      workbox: {
+      generateSW: {
         globPatterns: ['**/*.{js,css,html,ico,png,svg,webmanifest,woff,woff2}'],
         navigateFallback: '/',
         runtimeCaching: [
