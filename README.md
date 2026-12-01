@@ -48,8 +48,13 @@ Client-only Astro static site with React 19 islands and Tailwind v4. AI via `@ch
 
 ## Develop
 
+Use Node.js 22.23.4 or newer. CI installs the committed lockfile and runs tests
+and the static build before deployment. Shared packages resolve from npm rather
+than a sibling checkout. The scoped Miniflare `ws` override selects 8.23.0+ to
+fix GHSA-37g9-w4hg-h9qr without changing Wrangler's major version.
+
 ```bash
-npm install --legacy-peer-deps
+npm ci --legacy-peer-deps
 npm run dev       # local dev
 npm test          # vitest — pure logic
 npm run build     # static build -> dist/
